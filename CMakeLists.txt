@@ -4,6 +4,7 @@ project(analyser VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Configure local githooks
 execute_process(
@@ -12,6 +13,7 @@ execute_process(
     RESULT_VARIABLE GIT_COMMAND_RESULT
 )
 
+find_package(range-v3 REQUIRED)
 find_package(GTest REQUIRED)
 find_package(Boost REQUIRED COMPONENTS program_options)
 
@@ -29,6 +31,7 @@ target_include_directories(${target} PUBLIC
 target_link_libraries(${target} 
     PRIVATE
         metric_accumulator
+        metric_accumulator_impl
         metric
         cmd_options
         range-v3::range-v3

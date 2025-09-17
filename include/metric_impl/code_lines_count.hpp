@@ -20,8 +20,15 @@
 
 namespace analyser::metric::metric_impl {
 
-struct CodeLinesCountMetric final: IMetric {
+struct CodeLinesCountMetric final : IMetric {
     // здесь ваш код
+
+protected:
+    virtual MetricResult::ValueType CalculateImpl(const function::Function &f) const override;
+    virtual std::string Name() const override { return std::string("Count strings of code without comments"); }
+
+private:
+    int count_code_lines_from_ast(const std::string &ast_output) const;
 };
 
-} // namespace analyser::metric::metric_impl
+}  // namespace analyser::metric::metric_impl
