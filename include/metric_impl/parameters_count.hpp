@@ -16,8 +16,11 @@
 
 namespace analyser::metric::metric_impl {
 
-struct CountParametersMetric final: public IMetric {
-    // здесь ваш код
+struct CountParametersMetric final : public IMetric {
+
+protected:
+    virtual MetricResult::ValueType CalculateImpl(const function::Function &f) const override;
+    virtual std::string Name() const override { return std::string("Count parameters of code"); }
 };
 
-} // namespace analyser::metric::metric_impl
+}  // namespace analyser::metric::metric_impl

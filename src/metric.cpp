@@ -22,13 +22,18 @@
 
 namespace analyser::metric {
 
-void MetricExtractor::RegisterMetric(std::unique_ptr<IMetric> metric) {
-    // здесь ваш код
-}
+void MetricExtractor::RegisterMetric(IMetric_ptr metric) { metrics.push_back(std::move(metric)); }
 
 MetricResults MetricExtractor::Get(const function::Function &func) const {
-    // здесь ваш код
-    return {};
+
+    MetricResults out;
+    out.reserve(metrics.size());
+
+    for (const auto &metric : metrics) {
+        out.push_back(metric->Calculate(func));
+    }
+
+    return out;
 }
 
 }  // namespace analyser::metric

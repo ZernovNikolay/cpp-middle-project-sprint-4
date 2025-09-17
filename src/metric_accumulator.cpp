@@ -21,11 +21,18 @@
 namespace analyser::metric_accumulator {
 
 void MetricsAccumulator::AccumulateNextFunctionResults(const std::vector<metric::MetricResult> &metric_results) const {
-    // здесь ваш код
+
+    for (const auto &acc : accumulators) {
+        for (const auto &metric : metric_results) {
+            acc.second->Accumulate(metric);
+        }
+    }
 }
 
-void MetricsAccumulator::ResetAccumulators() {
-    // здесь ваш код
+void MetricsAccumulator::ResetAccumulators() const {
+    for (const auto &acc : accumulators) {
+        acc.second->Reset();
+    }
 }
 
 }  // namespace analyser::metric_accumulator

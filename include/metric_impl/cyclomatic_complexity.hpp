@@ -20,8 +20,11 @@
 
 namespace analyser::metric::metric_impl {
 
-struct CyclomaticComplexityMetric: IMetric {
-    // здесь ваш код
+struct CyclomaticComplexityMetric final : IMetric {
+
+protected:
+    virtual MetricResult::ValueType CalculateImpl(const function::Function &f) const override;
+    virtual std::string Name() const override { return std::string("Cyclomatic complexity of code"); }
 };
 
-} // namespace analyser::metric::metric_impl
+}  // namespace analyser::metric::metric_impl

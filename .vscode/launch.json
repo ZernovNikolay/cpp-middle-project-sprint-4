@@ -8,14 +8,46 @@
             "type": "lldb",
             "request": "launch",
             "name": "Launch Analyser",
-            "program": "${workspaceFolder}/build/Analyser",
+            "program": "${workspaceFolder}/build/analyser",
             "args": [
-                "-i",
-                "input.txt",
-                "--command",
-                "checksum"
+                "-f",
+                "../files/sample.py"
             ],
-            "cwd": "${workspaceFolder}/build"
+            "cwd": "${workspaceFolder}/build",
+            "preLaunchTask": "GCC: Build Debug app",
+            "initCommands": [
+                "settings set target.disable-aslr false",
+                "settings set target.process.stop-on-sharedlibrary-events false",
+                "breakpoint set -E C++ -C continue"
+            ],
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Launch Metric Test",
+            "program": "${workspaceFolder}/build/src/metric_impl/metric_test",
+            "args": [],
+            "cwd": "${workspaceFolder}/build",
+            "preLaunchTask": "GCC: Build Debug app",
+            "initCommands": [
+                "settings set target.disable-aslr false",
+                "settings set target.process.stop-on-sharedlibrary-events false",
+                "breakpoint set -E C++ -C continue"
+            ],
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Launch Accumulator Test",
+            "program": "${workspaceFolder}/build/src/metric_accumulator_impl/metric_accumulator_test",
+            "args": [],
+            "cwd": "${workspaceFolder}/build",
+            "preLaunchTask": "GCC: Build Debug app",
+            "initCommands": [
+                "settings set target.disable-aslr false",
+                "settings set target.process.stop-on-sharedlibrary-events false",
+                "breakpoint set -E C++ -C continue"
+            ],
         }
 
     ]
